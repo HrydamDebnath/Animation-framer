@@ -1,0 +1,173 @@
+for using framer we have install npm i framer-motion
+
+1. Variants
+
+Use when multiple elements share animation states.
+
+Example
+const variants = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1 }
+};
+<motion.div
+  variants={variants}
+  initial="hidden"
+  animate="visible"
+/>
+Best For
+
+✅ Cards
+
+✅ Navigation menus
+
+✅ Hero sections
+
+✅ Stagger animations
+
+✅ Parent-child animations
+
+Real Example
+Sidebar Opens
+     ↓
+Dashboard appears
+Analytics appears
+Messages appears
+
+This is exactly what Variants are designed for.
+
+
+
+
+2. useAnimate()
+
+Use when you need full control over animation timing and sequence.
+
+Example
+await animate("#title", { opacity: 1 });
+await animate("#box", { scale: 1.5 });
+await animate("#box", { rotate: 360 });
+Best For
+
+✅ Sequential animations
+
+✅ On button click
+
+✅ Complex timelines
+
+✅ Multi-step animations
+
+Real Example
+User clicks Start
+      ↓
+Title appears
+      ↓
+Card slides in
+      ↓
+Button appears
+      ↓
+Confetti launches
+
+Variants become difficult here.
+
+useAnimate() is perfect.
+
+
+
+
+
+
+
+
+
+3. layout
+
+Use when size or position changes because of state changes.
+
+Example
+<motion.div layout>
+Best For
+
+✅ Accordions
+
+✅ FAQ sections
+
+✅ Expandable cards
+
+✅ Reordering lists
+
+✅ Sidebar expansion
+
+Real Example
+
+Without layout:
+
+Card Small
+    ↓
+Card Large
+
+(Jump)
+
+With layout:
+
+Card Small
+    ↓
+Smooth Resize
+    ↓
+Card Large
+Rule
+
+If something changes:
+
+Width
+Height
+Position
+
+use:
+
+layout
+
+
+
+
+
+
+
+
+
+4. AnimatePresence
+
+Use when a component is being removed from the DOM.
+
+Example
+<AnimatePresence>
+  {show && <motion.div />}
+</AnimatePresence>
+Best For
+
+✅ Modals
+
+✅ Popups
+
+✅ Notifications
+
+✅ Dropdown menus
+
+✅ Mobile menus
+
+Real Example
+
+Without AnimatePresence:
+
+Click Close
+     ↓
+Modal disappears instantly
+
+With AnimatePresence:
+
+Click Close
+     ↓
+Fade Out
+     ↓
+Slide Away
+     ↓
+Remove Component
